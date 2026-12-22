@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "期货数据底座",
+    "description": "为 DSH 期货插件提供共享的行情取数、归一化、缓存、目录和交易时段服务；没有业务界面。",
+    "detail": "docs/DETAIL.md"
+  }
+}

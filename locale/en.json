@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Futures data service",
+    "description": "Shared futures data acquisition, normalization, caching, catalog and trading calendar for DSH plugins; no business UI.",
+    "detail": "docs/DETAIL.md"
+  }
+}

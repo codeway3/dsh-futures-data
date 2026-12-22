@@ -1,0 +1,45 @@
+{
+  "name": "dsh-futures-data",
+  "version": "0.1.0",
+  "description": "Shared, host-only futures data service for DSH: source adapters, normalization, cache, catalog and trading calendar.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./standalone": "./src/standalone.js",
+    "./pure/*": "./src/pure/*.js",
+    "./legacy-sources": "./src/sources/basis-sources.js",
+    "./options-sources": "./src/sources/options-sources.js",
+    "./legacy-eastmoney": "./src/sources/legacy-eastmoney.js",
+    "./legacy-http": "./src/sources/basis-http.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "data",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT"
+}
