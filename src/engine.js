@@ -38,7 +38,9 @@ import { fetchOptionChain, fetchNearestOptionUnderlying } from './sources/option
 import fs from 'node:fs'
 
 const quoteKey = (code) => `quote:sina:${String(code).toUpperCase()}`
-const OPTION_CATALOG = JSON.parse(fs.readFileSync(new URL('../data/options.json', import.meta.url), 'utf8')).products
+function optionCatalog() {
+  return JSON.parse(fs.readFileSync(new URL('../data/options.json', import.meta.url), 'utf8')).products
+}
 
 function maxQuoteAt(rows) {
   let max = null
@@ -711,7 +713,7 @@ export function createEngine({ config = {}, fetchImpl = globalThis.fetch, now = 
     ensureOpen()
     if (!product) throw invalidRequest('getOptionMeta 需要 product')
     const keyProduct = String(product).toLowerCase()
-    const entry = OPTION_CATALOG.find((item) => item.product === keyProduct && (!exchange || item.exchange === String(exchange).toLowerCase()))
+    const entry = optionCatalog().find((item) => item.product === keyProduct && (!exchange || item.exchange === String(exchange).toLowerCase()))
     if (!entry) throw capabilityUnavailable(`新浪期权页当前没有 ${product}${exchange ? `/${exchange}` : ''} 的目录条目`, 'sina')
     const key = `option:meta:${entry.product}:${entry.exchange}`
     const hit = cache.get(key, { allowStale: true })

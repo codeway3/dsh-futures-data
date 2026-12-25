@@ -1,6 +1,6 @@
 {
   "name": "dsh-futures-data",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared, host-only futures data service for DSH: source adapters, normalization, cache, catalog and trading calendar.",
   "type": "module",
   "main": "./index.js",
